@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danfield Random Video</title>
+  <style>
+    :root {
+      --fox-orange: #d9731f;
+      --fox-dark: #8a4b14;
+      --bg: #fff9f3;
+    }
+
+    body {
+      background: var(--bg);
+      font-family: Arial, sans-serif;
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+      color: #333;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    header img {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      color: var(--fox-orange);
+      margin: 0;
+    }
+
+    #player {
+      width: 100%;
+      height: 450px;
+      border: 3px solid var(--fox-orange);
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-right: 10px;
+      background: var(--fox-orange);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+
+    button:hover { background: var(--fox-dark); }
+
+    #discord {
+      margin-top: 40px;
+      padding: 15px;
+      background: #ffffffcc;
+      border-left: 5px solid var(--fox-orange);
+      border-radius: 6px;
+      font-size: 1.1rem;
+    }
+
+    #discord a {
+      color: var(--fox-dark);
+      font-weight: bold;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <!-- Placeholder image: replace with Danfield character image URL -->
+    <img src="https://th.bing.com/th/id/R.6c849c8f8a029bfc11203e1bce643bd8?rik=tGbwUn59LvtWnw&pid=ImgRaw&r=0" alt="Danfield" />
+    <h1>Danfield • Random Videos</h1>
+  </header>
+
+  <iframe id="player" src="" frameborder="0" allowfullscreen></iframe>
+
+  <button onclick="loadRandom()">Vidéo Aléatoire</button>
+  <a id="ytLink" href="" target="_blank">
+    <button>Voir sur YouTube</button>
+  </a>
+
+  <div id="discord">
+    le Discord de danfield :
+    <a id="discordLink" href="#" target="_blank">https://discord.gg/danfield</a>
+  </div>
+
+  <script>
+    const videoIds = [];
+
+    async function loadCSV() {
+      const res = await fetch("videos.csv");
+      const text = await res.text();
+      const lines = text.split("\n").slice(1);
+
+      for (const line of lines) {
+        const cols = line.split(",");
+        const id = cols[1];
+        if (id) videoIds.push(id.trim());
+      }
+    }
+
+    function loadRandom() {
+      const id = videoIds[Math.floor(Math.random() * videoIds.length)];
+      document.getElementById("player").src = "https://www.youtube.com/embed/" + id;
+      document.getElementById("ytLink").href = "https://www.youtube.com/watch?v=" + id;
+    }
+
+    // Set your Discord link here
+    document.getElementById("discordLink").href = "https://discord.gg/danfield";
+
+    (async () => {
+      await loadCSV();
+      loadRandom();
+    })();
+  </script>
+</body>
+</html>
